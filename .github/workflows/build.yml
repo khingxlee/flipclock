@@ -1,4 +1,4 @@
-name: Build EXE and Screensaver
+name: Build Screensaver
 on:
   push:
     branches: [main]
@@ -8,16 +8,11 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-      - run: npm install
-      - run: npm run build
-      - name: Make the .scr copy
-        run: Copy-Item dist/FlipClock.exe dist/FlipClock.scr
+      - run: dotnet build FlipClock.csproj -c Release -o out
+      - run: Copy-Item out/FlipClock.exe out/FlipClock.scr
       - uses: actions/upload-artifact@v4
         with:
           name: FlipClock
           path: |
-            dist/FlipClock.exe
-            dist/FlipClock.scr
+            out/FlipClock.exe
+            out/FlipClock.scr
